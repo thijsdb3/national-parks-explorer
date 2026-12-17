@@ -61,9 +61,14 @@ Source: [OurAirports](https://ourairports.com/data/)
 
 ### Driving Routes
 
-Driving distance and estimated driving time from Los Angeles are calculated using the **OpenRouteService API**.
+Driving distances and estimated travel times from Los Angeles are calculated
+using the **OpenRouteService API**.
 
-This provides a more realistic accessibility measure than straight-line distance alone.
+Rather than routing to the geographic coordinates of each park, the analysis
+uses NPS-listed visitor centers as driving destinations.
+
+For parks with multiple visitor centers, the fastest available driving route
+is selected.
 
 Source: [OpenRouteService](https://openrouteservice.org/)
 
@@ -97,17 +102,23 @@ The preprocessing includes:
 
 ### 3. Accessibility analysis
 
-Two types of distance are used:
+The accessibility analysis combines two distance measures:
 
 **Straight-line distance**
 
-Calculated using geographic coordinates between Los Angeles and each national park.
+Calculated using geographic coordinates between Los Angeles and each
+national park.
 
 **Driving distance and time**
 
-Calculated using OpenRouteService's `driving-car` routing profile.
+Calculated using the OpenRouteService `driving-car` routing profile.
 
-This allows the dashboard to distinguish between geographic proximity and actual road accessibility.
+For this analysis, NPS-listed visitor centers are used as driving destinations.
+Where multiple visitor centers are available, the fastest successful route
+from Los Angeles is selected.
+
+This provides a more realistic indication of road accessibility than
+straight-line distance alone.
 
 ### 4. Visualization
 
@@ -207,19 +218,22 @@ The resulting CSV files can then be imported into the Power BI report.
 
 There are several limitations to the analysis:
 
-* Driving routes are not available for every remote national park.
-* Coordinates in the National Parks dataset are not always located near a road, so routing may fail even when a park is accessible by road.
-* Straight-line distance does not represent actual travel difficulty.
-* Airport proximity does not necessarily mean that an airport provides commercial passenger service directly to a park.
-* National Park Service visitation figures can involve estimates, particularly for remote parks without entrance stations.
-* Weather and seasonal accessibility are not incorporated into the driving analysis.
+* Driving routes lead to NPS-listed visitor centers, which do not necessarily
+  represent the closest park entrance or the most convenient access point.
+* Not all national parks have a successfully calculated driving route.
+  Some parks are inaccessible by road or require alternative transportation.
+* Airport proximity does not necessarily mean that an airport provides
+  commercial passenger service directly to a park.
+* National Park Service visitation figures can involve estimates,
+  particularly for remote parks without entrance stations.
+* Weather and seasonal accessibility are not incorporated into the
+  driving analysis.
 
 ## Future Improvements
 
 Potential extensions include:
 
 * Incorporating flight routes and travel times
-* filling in more driving time data 
 * Adding seasonal accessibility
 * Comparing park visitation with population centers
 * Adding accommodation availability around parks
