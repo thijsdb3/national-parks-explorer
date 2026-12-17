@@ -16,9 +16,28 @@ np_data = np_data[
 
 np_data = np_data.drop_duplicates("parkCode")
 
-# 62 entities instead of 63 National Parks:
-# Since many of the visualizations in this project rely on latitude/longitude and mapping,
-# I decided not to split  these records.
+# Split Sequoia & Kings Canyon into two separate records
+seki = np_data[np_data["parkCode"] == "seki"].copy()
+
+if not seki.empty:
+    sequoia = seki.copy()
+    sequoia["parkCode"] = "seki"
+    sequoia["name"] = "Sequoia National Park"
+
+    kings_canyon = seki.copy()
+    kings_canyon["parkCode"] = "kica"
+    kings_canyon["name"] = "Kings Canyon National Park"
+
+    # Replace combined record with the two individual records
+    np_data = np_data[np_data["parkCode"] != "seki"]
+
+    np_data = pd.concat(
+        [np_data, sequoia, kings_canyon],
+        ignore_index=True
+    )
+
+# Keep one record per park
+np_data = np_data.drop_duplicates("parkCode")
 print(np_data.shape)
 
 np_data["state"] = np_data["states"].str.strip()
