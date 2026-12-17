@@ -147,7 +147,8 @@ national-parks-explorer/
 ├── python/
 │   ├── 01_get_parks.py
 │   ├── 02_parks_preprocessing.py
-│   ├── 03_get_driving_time.py
+│   ├── 03_01_get_visitor_center.py
+|   ├── 03_02_get_driving_time.py
 |   ├── 04_visitation_preprocessing.py
 |   ├── 05_airports_preprocessing.py
 |   ├── 06_derrive_park_airports.py
